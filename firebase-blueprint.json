@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A clothing or textile product in the VS TEXTILE online catalogue.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Product display name."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in Indian Rupees (INR)."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Clothing category name (e.g., Sarees, Shirts, T-Shirts, Pants, Women's Wear, Men's Wear, Kids' Wear)."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Short product description including fabric, weave, or fit details."
+        },
+        "imageDataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750000,
+          "description": "Compressed product photograph stored as a safe data:image/* URI or HTTPS URL."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the item is currently available in the store."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether to highlight this item near the top of the collection."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin user who created or last updated the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was last updated."
+        }
+      },
+      "required": [
+        "name",
+        "price",
+        "category",
+        "description",
+        "imageDataUrl",
+        "inStock",
+        "featured",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A clothing category used to organize products in VS TEXTILE.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name of the category."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe lowercase slug for the category."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order in category filter tabs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was last updated."
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store owner or manager account by UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the authorized admin."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Email address of the authorized admin."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Display name of the authorized admin."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "addedBy",
+        "createdAt"
+      ]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Authorized Google email address allowed to access the Owner Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Lowercase Google email address."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional note or role label (e.g., Shop Owner, Store Manager)."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when access was granted."
+        }
+      },
+      "required": [
+        "email",
+        "label",
+        "addedBy",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Publicly readable clothing products managed exclusively by verified store admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/Category"
+      },
+      "description": "Publicly readable clothing categories managed exclusively by verified store admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Store owner/admin access registry by UID."
+    },
+    "/adminEmails/{emailKey}": {
+      "schema": {
+        "$ref": "#/entities/AdminEmail"
+      },
+      "description": "Authorized Google email addresses permitted to manage VS TEXTILE."
+    }
+  }
+}

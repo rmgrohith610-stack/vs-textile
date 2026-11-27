@@ -1,0 +1,8 @@
+{
+  "name": "VS TEXTILE — Your Style, Your Choice",
+  "description": "Online textile and clothing catalogue for VS TEXTILE, Pookara Street, Ariyalur, 631704, Tamil Nadu. Explore sarees, shirts, t-shirts, pants, women's wear, men's wear, and kids' wear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
